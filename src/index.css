@@ -1,0 +1,70 @@
+@import "tailwindcss";
+:root {
+  --bg: #f6fbfc;
+  --bg2: #e9f7fa;
+
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface2: rgba(255, 255, 255, 0.68);
+
+  --border: rgba(15, 23, 42, 0.1);
+  --border2: rgba(15, 23, 42, 0.06);
+  --shadow: 0 18px 50px -30px rgba(2, 132, 199, 0.35);
+
+  --text: #0f172a;
+  --muted: #475569;
+  --muted2: #64748b;
+
+  --brand: #3dc2d5;
+  --brand2: #6cc067;
+  --accent: #f79034;
+  --danger: #ef4444;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    background:
+      radial-gradient(
+        1000px 600px at 10% -10%,
+        rgba(61, 194, 213, 0.22),
+        transparent 60%
+      ),
+      radial-gradient(
+        900px 520px at 90% 0%,
+        rgba(108, 192, 103, 0.18),
+        transparent 55%
+      ),
+      radial-gradient(
+        900px 520px at 60% 110%,
+        rgba(247, 144, 52, 0.12),
+        transparent 55%
+      ),
+      linear-gradient(180deg, var(--bg), var(--bg2));
+    color: var(--text);
+  }
+}
+
+@layer utilities {
+  .app-dots {
+    background-image: radial-gradient(
+      rgba(2, 6, 23, 0.12) 0.6px,
+      transparent 0.6px
+    );
+    background-size: 18px 18px;
+    opacity: 0.1;
+  }
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(14px);
+  }
+  .glass-weak {
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    backdrop-filter: blur(10px);
+  }
+}
